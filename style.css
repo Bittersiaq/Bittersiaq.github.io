@@ -8,7 +8,6 @@
     * { box-sizing: border-box; }
 
     body {
-      background-image: linear-gradient(to bottom, #66c0f4,#171A21);
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
       color: var(--text);
