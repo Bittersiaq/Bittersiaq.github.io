@@ -4,242 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Portfolio</title>
-
-  <style>
-
-    :root {
-      --bg: #f7f5ff;
-      --text: #231f3a;
-      --accent: #5b4bdb;
-      --card: #ffffff;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      background-image: linear-gradient(to top, #66c0f4,#171A21);
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    nav {
-      z-index: 1;
-      position: fixed;
-      width: 100%;
-      background: var(--accent);
-      padding: 14px 20px;
-      text-align: center;
-    }
-    nav a {
-      display: inline-block;
-      padding: 2px 0;
-      color: white;
-      text-decoration: none;
-      margin: 0 12px;
-      font-family: Arial, sans-serif;
-    }
-    nav a:hover { text-decoration: underline; }
-
-    section {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 48px 20px;
-    }
-
-    h1 { font-size: 2.6rem; margin: 0 0 8px; }
-    h2 { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
-
-    .home { text-align: center; }
-    .home img {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      border: 4px solid var(--accent);
-      object-fit: cover;
-    }
-
-    .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-    .skills li {
-      background: var(--accent);
-      color: white;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-family: Arial, sans-serif;
-      font-size: 0.9rem;
-    }
-
-    .project {
-      background: var(--card);
-      border: 1px solid #ddd8f5;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    .project h3 { margin-top: 0; }
-    .project p { margin-bottom: 0; }
-
-    .plain { padding-left: 20px; }
-    .plain li { margin-bottom: 8px; }
-
-    label { display: block; margin-top: 14px; font-family: Arial, sans-serif; }
-    input, textarea {
-      width: 100%;
-      padding: 10px;
-      margin-top: 4px;
-      border: 1px solid #bbb;
-      border-radius: 6px;
-      font-size: 1rem;
-    }
-    button {
-      margin-top: 16px;
-      background: var(--accent);
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 6px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    button:hover { opacity: 0.9; }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      font-size: 0.85rem;
-    }
-
-
-
-
-
-    
-    tab-radio {
-      position: absolute; 
-      opacity: 0;
-    }
-
-    
-
-    .big {
-      position: relative;
-      width: 180px;
-      height: 180px;
-      flex: none;
-      border: 4px solid;
-      border-radius: 50%;
-      background: white;
-      overflow: hidden;
-      transition: .2;
-    }
-
-    .profile {
-      padding: 80px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 40px;
-      margin-bottom: 16px; 
-    }
-    
-    .profile:has(.pick:hover) .big {transform: scale(1.05);}
-   
-    .av {
-      display: none;
-      position: absolute;
-      inset: 0;
-      animation: pop .30 ease;
-    }
-    .av img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: 0;
-      border-radius: 0;
-    }
-    .pick-1 {
-      margin-left: 0;
-    }
-
-    .pick-2 {
-      margin-left: 24px !important;
-    }
-
-    .pick-3 {
-      margin-left: 24px !important;
-    }
-
-    .pick-4 {
-      margin-left: 0;
-    }
-
-    .tab-1:checked ~ .layout .av-1, .tab-2:checked ~ .layout .av-2, .tab-3:checked ~ .layout .av-3, .tab-4:checked ~ .layout .av-4 { 
-      display: block;
-    }
-    .profile:has(.pick:hover) .av {
-      display: none; 
-    }
-    .profile:has(.pick-1:hover) .av-1, .profile:has(.pick-2:hover) .av-2, .profile:has(.pick-3:hover) .av-3, .profile:has(.pick-4:hover) .av-4 {
-      display: block; 
-    }
-
-
-    .member {
-      display: none;
-    }
-    .tab-1:checked ~ .layout .m-1, .tab-2:checked ~ .layout .m-2, .tab-3:checked ~ .layout .m-3, .tab-4:checked ~ .layout .m-4 {
-      display: block;
-      animation: slideIn .45s cubic-bezier(.2,.8,.2,1);
-    }
+  <link rel="stylesheet" href="css/style.css">
   
-    .members{
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-    }
-    .members .pick {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0;
-      font-family: Arial, sans-serif;
-      cursor: pointer;
-      width: max-content;
-    }
-
-    .eur {
-      display: grid;
-      place-items: center;
-      font-weight: 600;
-      width: 38px;
-      height: 38px;
-      flex: none;
-      border: 2px solid;
-      border-radius: 50%;
-      transition: .25s;
-    }
-    
-    .pick:hover .eur {
-      transform: scale(1.18);
-      box-shadow: 0 0 0 5px rgb(48, 48, 48); 
-    }
-
-
-    .pick .fahhh {
-      transition: tranform .25s;
-    }
-    .pick:hover .fahhh {
-      transform: translateX(4px);
-    }
-
-    .tab-1:checked ~ .layout .pick-1 .eur, .tab-2:checked ~ .layout .pick-2 .eur, .tab-3:checked ~ .layout .pick-3 .eur, .tab-4:checked ~ .layout .pick-4 .eur { background: black; color: white; }
-    .tab-1:checked ~ .layout .pick-1 .fahhh, .tab-2:checked ~ .layout .pick-2 .fahhh, .tab-3:checked ~ .layout .pick-3 .fahhh, .tab-4:checked ~ .layout .pick-4 .fahhh { font-weight: bold; color: black; }
-    .tab-1:focus-visible ~ .layout .pick-1, .tab-2:focus-visible ~ .layout .pick-2, .tab-3:focus-visible ~ .layout .pick-3, .tab-4:focus-visible ~ .layout .pick-4 { outline: 2px solid black; outline-offset: 4px; border-radius: 20px; }
-
-  </style>
 </head>
 
 <body>
@@ -268,8 +34,8 @@
     <div class="big">
       <div class="av av-1"><img src="https://via.placeholder.com/160" alt="Nat"></div>
       <div class="av av-2"><img src="Pictures/image.jpg" alt="Ong"></div>
-      <div class="av av-3"><img src="https://via.placeholder.com/160" alt="Ian"></div>
-      <div class="av av-4"><img src="https://via.placeholder.com/160" alt="Yuian"></div>
+      <div class="av av-3"><img src="Pictures/ANGAS.jpg" alt="Ian"></div>
+      <div class="av av-4"><img src="Pictures/u1.png" alt="Yuian"></div>
     </div>
 
     <div class="members">
@@ -352,7 +118,7 @@
 
   <section id="contact-1">
     <h2>Contact Me</h2>
-    <p>Email: 5524306franco@gmail.com</p>
+    <p>Email: @gmail.com</p>
 
     <form>
       <label for="name-2">Your name</label>
@@ -382,14 +148,14 @@
     <a href="#contact-2">Contact</a>
   </nav>
 
-  <section id="home-1" class="home">
+  <section id="home-2" class="home">
     <div class="profile">
     
     <div class="big">
       <div class="av av-1"><img src="https://via.placeholder.com/160" alt="Nat"></div>
       <div class="av av-2"><img src="Pictures/image.jpg" alt="Ong"></div>
-      <div class="av av-3"><img src="https://via.placeholder.com/160" alt="Ian"></div>
-      <div class="av av-4"><img src="https://via.placeholder.com/160" alt="Yuian"></div>
+      <div class="av av-3"><img src="Pictures/ANGAS.jpg" alt="Ian"></div>
+      <div class="av av-4"><img src="Pictures/u1.png" alt="Yuian"></div>
     </div>
 
     <div class="members">
@@ -400,13 +166,13 @@
     </div>
     </div>
     <h1>Jade Franklin Daso Onglao</h1>
-    <p>Write a short sentence about yourself here.</p>
+    <p>A jack of all trades is a master of none, but oftentimes better than a master of one.</p>
   </section>
 
   <section id="about-2">
     <h2>About Me</h2>
     <p>
-      Write a few sentences about yourself here.
+      I'm an 18-year-old first-year Information Technology (IT) student at Adamson University living in Las Piñas City. I'm still learning the fundamentals of coding, but I adapt quickly.
     </p>
   </section>
 
@@ -442,9 +208,11 @@
   <section id="achievements-2">
     <h2>Achievements</h2>
     <ul class="plain">
-      <li>Achievemnet 1</li>
-      <li>Achievement 2</li>
-      <li>Achievement 3</li>
+      <li>Executive and Opn Officer at ACP (Aerospcae Cadets of the Philippines)</li>
+      <li>Grade 11 with honors</li>
+      <li>Grade 12 graduated with honors</li>
+      <li>Champion at Buwan ng Wika 2025</li>
+      <li>2nd place at rubix cube competition</li>
     </ul>
   </section>
 
@@ -453,7 +221,7 @@
     <ul class="skills">
       <li>Cooking</li>
       <li>Drawing</li>
-      <li>Playing Games</li>
+      <li>Night Walks</li>
     </ul>
   </section>
 
@@ -461,24 +229,24 @@
     <h2>My Projects</h2>
 
     <div class="project">
-      <h3>Project 1</h3>
-      <p>Describe your project here.</p>
+      <h3>The Use of True Indigo (Indigofera tinctoria) as Pigment in the Formulation of Natural Ink for Marker</h3>
+      <p>A grade 12 Capstone Research that aims to create a marker with the usage of True Indigo as the pigment and evaluate the formulated eco-friendly marker ink</p>
     </div>
 
     <div class="project">
-      <h3>Project 2</h3>
-      <p>Describe your project here.</p>
+      <h3>ATM Bank transaction System in C#</h3>
+      <p>Built a console-based ATM banking system in C# that supports withdrawals, deposits, fund transfers, and mini-statement history with input validation and balance checks.</p>
     </div>
 
     <div class="project">
-      <h3>Project 3</h3>
-      <p>Describe your project here.</p>
+      <h3>About me website using HTML</h3>
+      <p>Coded a simple website that features my personal information, my favorite book, and a photo gallery of my adventures through life.</p>
     </div>
   </section>
 
   <section id="contact-2">
     <h2>Contact Me</h2>
-    <p>Email: 5524306franco@gmail.com</p>
+    <p>Email: jade.franklin.onglao@adamson.edu.ph</p>
 
     <form>
       <label for="name-2">Your name</label>
@@ -493,15 +261,277 @@
       <button type="submit">Send message</button>
     </form>
   </section>
+  <footer>
+  &copy; Develope with love by the Onglao Clan
+  </footer>
   </div>
 
+
+
+<div class="member m-3">
+
+  <nav>
+    <a href="#home-3">Home</a>
+    <a href="#about-3">About</a>
+    <a href="#education-3">Education</a>
+    <a href="#skills-3">Skills</a>
+    <a href="#achievements-3">Achievements</a>
+    <a href="#projects-3">Projects</a>
+    <a href="#contact-3">Contact</a>
+  </nav>
+
+  <section id="home-3" class="home">
+    <div class="profile">
+    
+    <div class="big">
+      <div class="av av-1"><img src="https://via.placeholder.com/160" alt="Nat"></div>
+      <div class="av av-2"><img src="Pictures/image.jpg" alt="Ong"></div>
+      <div class="av av-3"><img src="Pictures/ANGAS.jpg" alt="Ian"></div>
+      <div class="av av-4"><img src="Pictures/u1.png" alt="Yuian"></div>
+    </div>
+
+    <div class="members">
+      <label class="pick pick-1" for="tab-1"><span class="eur">N</span><span class="fahhh">Nathan</span></label>
+      <label class="pick pick-2" for="tab-2"><span class="eur">J</span><span class="fahhh">Jade</span></label>
+      <label class="pick pick-3" for="tab-3"><span class="eur">A</span><span class="fahhh">Adrianne</span></label>
+      <label class="pick pick-4" for="tab-4"><span class="eur">Y</span><span class="fahhh">Yuian</span></label>
+    </div>
+    </div>
+    <h1>Adrianne Geverjuan</h1>
+    <p>i'm batman.</p>
+  </section>
+
+  <section id="about-3">
+    <h2>About Me</h2>
+    <p>
+      July 19, 2008.
+    </p>
+	<p>
+	18 year old.
+	</p>
+	<p>Born in Davao City.
+	</p>
+	<p>Live in sta. Maria, Bulacan.
+	</p>
+  </section>
+
+  <section id="education-3">
+    <h2>Education</h2>
+    <div class="project">
+      <h3>BSIT</h3>
+      <p>Adamson University, 1st Year</p>
+    </div>
+    <div class="project">
+      <h3>Grade 11-12 STEM</h3>
+      <p>Immaculate Conception Polytechnic 2024-2026</p>
+    </div>
+  </section>
+
+  <section id="skills-3">
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li>Dragon Tail </li>
+      <li>Soul Grip</li>
+      <li>Furious Dive</li>
+      <li>Black Dragon Form</li>
+    </ul>
+  </section>
+
+  <section id="achievements-3">
+    <h2>Achievements</h2>
+    <ul class="plain">
+      <li>Grade 12 Honor</li>
+      <li>High School C.A.T</li>
+      <li>2nd Runner up in Character Potrayal</li>
+    </ul>
+  </section>
+
+  <section id="interests-3">
+    <h2>Hobbies and Interests</h2>
+    <ul class="skills">
+      <li>Watching</li>
+      <li>Playing Game</li>
+      <li>Night Ride/Walk</li>
+    </ul>
+  </section>
+
+  <section id="projects-3">
+    <h2>My Projects</h2>
+
+    <div class="project">
+      <h3>Project 1</h3>
+      <p>Natural Paint, Made from organics.</p>
+    </div>
+
+    <div class="project">
+      <h3>Project 2</h3>
+      <p>Html Webpage.</p>
+    </div>
+
+    <div class="project">
+      <h3>Project 3</h3>
+      <p>Html Calendar.</p>
+    </div>
+  </section>
+
+  <section id="contact-3">
+    <h2>Contact Me</h2>
+    <p>Email: adrianne.geverjaun@adamson.edu.ph</p>
+
+    <form>
+      <label for="name">Your name</label>
+      <input type="text" id="name" placeholder="Name">
+
+      <label for="email">Your email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" placeholder="Write your message here"></textarea>
+
+      <button type="submit">Send message</button>
+
+    </form>
+  </section>
+  <footer>
+  &copy; 2026 Adrianne Geverjuan. All rights reserved.
+  </footer>
   </div>
 
+
+
+
+  <div class="layout">
+<div class="content">  
+<div class="member m-4">
+
+    <nav>
+        <a href="#home-4">Home</a>
+        <a href="#about-4">About</a>
+        <a href="#education-4">Education</a>
+        <a href="#skills-4">Skills</a>
+        <a href="#achievements-4">Achievements</a>
+        <a href="#projects-4">Projects</a>
+        <a href="#contact-4">Contact</a>
+    </nav>
+
+    <section id="home-4" class="home">
+    <div class="profile">
+    
+    <div class="big">
+      <div class="av av-1"><img src="https://via.placeholder.com/160" alt="Nat"></div>
+      <div class="av av-2"><img src="Pictures/image.jpg" alt="Ong"></div>
+      <div class="av av-3"><img src="Pictures/ANGAS.jpg" alt="Ian"></div>
+      <div class="av av-4"><img src="Pictures/u1.png" alt="Yuian"></div>
+    </div>
+
+    <div class="members">
+      <label class="pick pick-1" for="tab-1"><span class="eur">N</span><span class="fahhh">Nathan</span></label>
+      <label class="pick pick-2" for="tab-2"><span class="eur">J</span><span class="fahhh">Jade</span></label>
+      <label class="pick pick-3" for="tab-3"><span class="eur">A</span><span class="fahhh">Adrianne</span></label>
+      <label class="pick pick-4" for="tab-4"><span class="eur">Y</span><span class="fahhh">Yuian</span></label>
+    </div>
+    </div>
+        <h1>Yuian Andrei S. Santiago</h1>
+        <p>Ito'y ito at iya'y iyan</p>
+    </section>
+
+    <section id="about-4">
+        <h2>About Me</h2>
+        <p>
+            December 30, 2007.
+        </p>
+        <p>
+            18 year old.
+        </p>
+        <p>
+            Born in Manila.
+        </p>
+        <p>
+            Live in Pasay City.
+        </p>
+    </section>
+
+    <section id="education-4">
+        <h2>Education</h2>
+        <div class="project">
+            <h3>BSIT</h3>
+            <p>Adamson University, 1st Year</p>
+        </div>
+        <div class="project">
+            <h3>Grade 11-12 STEM</h3>
+            <p>Arellano University - Apolinario Mabini Campus 2024-2026</p>
+        </div>
+    </section>
+
+    <section id="skills-4">
+        <h2>Skills</h2>
+        <ul class="skills">
+            <li>U-turn</li>
+            <li>Poison Jab</li>
+            <li>Drill Run</li>
+            <li>Knock Off</li>
+        </ul>
+    </section>
+
+    <section id="achievements-4">
+        <h2>Achievements</h2>
+        <ul class="plain">
+            <li>Grade 12 Honor</li>
+        </ul>
+    </section>
+
+    <section id="interests-4">
+        <h2>Hobbies and Interests</h2>
+        <ul class="skills">
+            <li>Playing Games</li>
+            <li>Watching</li>
+            <li>Model Building</li>
+            <li>Reading</li>
+        </ul>
+    </section>
+
+    <section id="projects-4">
+        <h2>My Projects</h2>
+
+        <div class="project">
+            <h3>Project 1</h3>
+            <p>Html Calendar.<p>
+        </div>
+
+        <div class="project">
+            <h3>Project 2</h3>
+            <p>Html Webpage.</p>
+        </div>
+
+    </section>
+
+    <section id="contact-4">
+        <h2>Contact Me</h2>
+        <p>Email: yuian.andrei.santiago@adamson.edu.ph</p>
+
+        <form>
+            <label for="name">Your name</label>
+            <input type="text" id="name" placeholder="Name">
+
+            <label for="email">Your email</label>
+            <input type="email" id="email" placeholder="you@example.com">
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message here"></textarea>
+
+            <button type="submit">Send message</button>
+        </form>
+    </section>
+
+  </form>
+</section>
+<footer>
+    &copy; 2026 Yuian Andri S. Santiago. All rights reserved.
+</footer>
 </div>
 
-  <footer>
-    &copy; Develope with love by Onglao Clan
-  </footer>
+  </div>
+</div>
 
 </body>
 </html>
