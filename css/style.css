@@ -219,7 +219,7 @@
     }
 
     .adio-ber {
-    opacity: 0;
+    opacity: 100;
 }
     .tab-1:checked ~ .layout .pick-1 .eur, .tab-2:checked ~ .layout .pick-2 .eur, .tab-3:checked ~ .layout .pick-3 .eur, .tab-4:checked ~ .layout .pick-4 .eur { background: var(--accent); color: white; }
     .tab-1:checked ~ .layout .pick-1 .fahhh, .tab-2:checked ~ .layout .pick-2 .fahhh, .tab-3:checked ~ .layout .pick-3 .fahhh, .tab-4:checked ~ .layout .pick-4 .fahhh { font-weight: bold; color: var(--accent); }
