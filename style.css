@@ -1,6 +1,6 @@
     :root {
       --bg: #f7f5ff;
-      --text: #231f3a;
+      --text: #161616;
       --accent: #5b4bdb;
       --card: #ffffff;
     }
@@ -162,7 +162,8 @@
       display: block;
     }
     .profile:has(.pick:hover) .av {
-      display: none; 
+      display: none;
+      background-color: var(--accent); 
     }
     .profile:has(.pick-1:hover) .av-1, .profile:has(.pick-2:hover) .av-2, .profile:has(.pick-3:hover) .av-3, .profile:has(.pick-4:hover) .av-4 {
       display: block; 
@@ -206,17 +207,17 @@
     
     .pick:hover .eur {
       transform: scale(1.18);
-      box-shadow: 0 0 0 5px rgb(48, 48, 48); 
+      box-shadow: 0 0 0 5px #9086e3; 
     }
 
 
     .pick .fahhh {
-      transition: tranform .25s;
+      transition: transform .25s;
     }
     .pick:hover .fahhh {
       transform: translateX(4px);
     }
 
-    .tab-1:checked ~ .layout .pick-1 .eur, .tab-2:checked ~ .layout .pick-2 .eur, .tab-3:checked ~ .layout .pick-3 .eur, .tab-4:checked ~ .layout .pick-4 .eur { background: black; color: white; }
-    .tab-1:checked ~ .layout .pick-1 .fahhh, .tab-2:checked ~ .layout .pick-2 .fahhh, .tab-3:checked ~ .layout .pick-3 .fahhh, .tab-4:checked ~ .layout .pick-4 .fahhh { font-weight: bold; color: black; }
-    .tab-1:focus-visible ~ .layout .pick-1, .tab-2:focus-visible ~ .layout .pick-2, .tab-3:focus-visible ~ .layout .pick-3, .tab-4:focus-visible ~ .layout .pick-4 { outline: 2px solid black; outline-offset: 4px; border-radius: 20px; }
+    .tab-1:checked ~ .layout .pick-1 .eur, .tab-2:checked ~ .layout .pick-2 .eur, .tab-3:checked ~ .layout .pick-3 .eur, .tab-4:checked ~ .layout .pick-4 .eur { background: var(--accent); color: white; }
+    .tab-1:checked ~ .layout .pick-1 .fahhh, .tab-2:checked ~ .layout .pick-2 .fahhh, .tab-3:checked ~ .layout .pick-3 .fahhh, .tab-4:checked ~ .layout .pick-4 .fahhh { font-weight: bold; color: var(--accent); }
+    .tab-1:focus-visible ~ .layout .pick-1, .tab-2:focus-visible ~ .layout .pick-2, .tab-3:focus-visible ~ .layout .pick-3, .tab-4:focus-visible ~ .layout .pick-4 { outline: 2px solid #5b4bdb; outline-offset: 4px; border-radius: 20px; }
